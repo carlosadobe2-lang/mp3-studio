@@ -1,21 +1,25 @@
 # MP3 Studio
 
-Aplicación web para convertir archivos de audio y video compatibles a MP3 directamente en el navegador.
+Aplicación web para convertir archivos de audio y video propios o autorizados a MP3. La interfaz estática se publica en GitHub Pages y el backend opcional usa FFmpeg para admitir más formatos.
 
 ## Uso
+1. Abre la web de MP3 Studio.
+2. Selecciona tu archivo de audio/video.
+3. Elige 128, 192, 256 o 320 kbps y el nombre de salida.
+4. Usa la conversión del navegador o configura la URL del backend y elige Convertir con servidor.
 
-1. Abre la aplicación en GitHub Pages.
-2. Selecciona o arrastra un archivo propio o autorizado.
-3. Elige 128, 192, 256 o 320 kbps.
-4. Define el nombre y pulsa **Convertir a MP3**.
+## Backend FFmpeg (Render)
+- El servicio se puede desplegar desde este repositorio usando el Blueprint de Render (archivo render.yaml).
+- En Render, crea un New Blueprint Instance y selecciona este repositorio.
+- El servicio tendrá una URL similar a https://mp3-studio-api.onrender.com.
+- Copia esa URL en el campo Servidor de conversión de la página.
+- Límite inicial: 500 MB por archivo. El plan gratuito puede suspender el servicio por inactividad y tiene recursos/tiempos limitados.
+- Para producción, cambia ALLOWED_ORIGINS a la URL exacta de GitHub Pages.
 
-## Privacidad y límites
+## YouTube
+YouTube no ofrece una API oficial para descargar el audio de cualquier video mediante su URL. MP3 Studio no extrae ni elude restricciones de YouTube. Para convertir tus propios videos, descárgalos desde YouTube Studio o Google Takeout y súbelos a MP3 Studio. Usa únicamente material propio o con autorización.
 
-- El archivo se procesa localmente en el navegador; no se carga a un servidor de MP3 Studio.
-- La compatibilidad de entrada depende de los códecs que admita el navegador.
-- Los enlaces de YouTube no se descargan ni se procesan directamente. Usa archivos que te pertenezcan o para los que tengas autorización.
-- Requiere conexión para cargar la librería de codificación MP3 desde CDN.
-
-## Publicación
-
-GitHub Actions publica automáticamente el contenido de la rama `main` en GitHub Pages.
+## Privacidad
+- La conversión local se realiza en el navegador.
+- La conversión con servidor sube temporalmente el archivo al backend para procesarlo con FFmpeg; los temporales se eliminan al terminar la respuesta.
+- No se conserva una biblioteca de archivos ni se requiere una cuenta.
